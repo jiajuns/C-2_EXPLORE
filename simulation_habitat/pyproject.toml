@@ -1,0 +1,20 @@
+[project]
+name = "simulation_habitat"
+version = "0.0.1"
+requires-python = ">=3.9,<3.11"
+dependencies = [
+  "numpy<3",
+  "imageio",
+  "opencv-python-headless",
+  "PyYAML",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+
+[tool.setuptools.packages.find]
+where = ["python"]

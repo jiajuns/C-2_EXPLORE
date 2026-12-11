@@ -1,0 +1,4 @@
+numpy<3
+imageio
+opencv-python-headless
+PyYAML

@@ -1,0 +1,537 @@
+{
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "exclusive_single_gpu": true,
+  "astar_cache": true,
+  "astar_numba": true,
+  "numba_jit_warmup_ms": 93.66988996043801,
+  "cases": {
+    "online_rgbd_3r_numba": {
+      "robots": 3,
+      "online_rgbd": true,
+      "episodes": 3,
+      "total_macro_steps": 78,
+      "system_per_step_ms": {
+        "neural_forward_ms_per_step": 99.81457887114594,
+        "hungarian_decode_ms_per_step": 0.6498367740557744,
+        "astar_numba_ms_per_step": 14.283207443674119,
+        "segformer_ms_per_step": 12.568611909862225,
+        "depth_proj_ms_per_step": 8.607061736536426,
+        "spcr_sync_ms_per_step": 21.456960229000124,
+        "habitat_egl_render_ms_per_step": 9.579928194841322,
+        "algo_total_ms_per_step_excl_sim": 157.3802569642746
+      },
+      "neural_submodule_steady_ms": {
+        "1_coupled_encoder": {
+          "n": 77,
+          "mean_ms": 9.978499107800618,
+          "p50_ms": 9.79270797688514,
+          "p95_ms": 11.07192006893456,
+          "total_ms": 768.3444313006476
+        },
+        "2_pair_feat_and_trunk": {
+          "n": 77,
+          "mean_ms": 0.8414393024785178,
+          "p50_ms": 0.7994089974090457,
+          "p95_ms": 1.0779450181871653,
+          "total_ms": 64.79082629084587
+        },
+        "3_stage1_pairgrid_sinkhorn": {
+          "n": 77,
+          "mean_ms": 6.3687541821439355,
+          "p50_ms": 6.261480040848255,
+          "p95_ms": 7.1380240842700005,
+          "total_ms": 490.394072025083
+        },
+        "4_four_consequence_heads": {
+          "n": 77,
+          "mean_ms": 13.023159362363641,
+          "p50_ms": 10.762750986032188,
+          "p95_ms": 21.214188332669437,
+          "total_ms": 1002.7832709020004
+        },
+        "5_visual_hazard_head": {
+          "n": 77,
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "6_stage2_head_decision": {
+          "n": 77,
+          "mean_ms": 41.13196914217302,
+          "p50_ms": 41.081596980802715,
+          "p95_ms": 41.651825257577,
+          "total_ms": 3167.1616239473224
+        },
+        "7_glue_and_overhead": {
+          "n": 77,
+          "mean_ms": 28.47075777418621,
+          "p50_ms": 27.02839975245297,
+          "p95_ms": 40.4572848463431,
+          "total_ms": 2192.2483486123383
+        }
+      },
+      "neural_raw_children_mean_ms": {
+        "consequence_conditioned_score_head": 34.77280454365415,
+        "encoder": 8.541880943510053,
+        "pair_grid_refiner": 6.3687541821439355,
+        "head_decision_layer": 6.212801294546429,
+        "spatial_completion_fusion": 4.75278653071395,
+        "pair_conditioned_world_attention": 3.852879882536151,
+        "aux_delta_opportunity_head": 2.6930549239449495,
+        "aux_physical_switch_head": 0.890647599401025,
+        "rc_encoder": 0.7995750147292947,
+        "fusion_neck": 0.6370431495612705,
+        "aux_comm_residual_head": 0.39987755612796777,
+        "path_evidence_encoder": 0.387495867424197,
+        "aux_travel_cost_residual_head": 0.24688223606677023,
+        "aux_delta_opportunity_hurdle_head": 0.18703063357282768,
+        "path_refinement": 0.16267619295311825,
+        "score_head": 0.14636330397243236,
+        "score_trunk": 0.138299594113192,
+        "aux_pair_proj": 0.12930742670576295,
+        "aux_pair_norm": 0.0236602212822476
+      }
+    },
+    "online_rgbd_5r_numba": {
+      "robots": 5,
+      "online_rgbd": true,
+      "episodes": 3,
+      "total_macro_steps": 69,
+      "system_per_step_ms": {
+        "neural_forward_ms_per_step": 120.3561995353084,
+        "hungarian_decode_ms_per_step": 0.8278389434343663,
+        "astar_numba_ms_per_step": 27.049435597871415,
+        "segformer_ms_per_step": 9.114641036527852,
+        "depth_proj_ms_per_step": 9.621614678020494,
+        "spcr_sync_ms_per_step": 30.03747610078342,
+        "habitat_egl_render_ms_per_step": 18.576124377643175,
+        "algo_total_ms_per_step_excl_sim": 197.00720589194594
+      },
+      "neural_submodule_steady_ms": {
+        "1_coupled_encoder": {
+          "n": 68,
+          "mean_ms": 10.200722627547187,
+          "p50_ms": 10.062783432658762,
+          "p95_ms": 11.118922737659886,
+          "total_ms": 693.6491386732087
+        },
+        "2_pair_feat_and_trunk": {
+          "n": 68,
+          "mean_ms": 0.8639264680609545,
+          "p50_ms": 0.8243704796768725,
+          "p95_ms": 1.1075872578658164,
+          "total_ms": 58.74699982814491
+        },
+        "3_stage1_pairgrid_sinkhorn": {
+          "n": 68,
+          "mean_ms": 7.938767211539123,
+          "p50_ms": 7.782856002449989,
+          "p95_ms": 8.764945715665817,
+          "total_ms": 539.8361703846604
+        },
+        "4_four_consequence_heads": {
+          "n": 68,
+          "mean_ms": 13.80022888599128,
+          "p50_ms": 12.15377461630851,
+          "p95_ms": 24.683350342093036,
+          "total_ms": 938.415564247407
+        },
+        "5_visual_hazard_head": {
+          "n": 68,
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "6_stage2_head_decision": {
+          "n": 68,
+          "mean_ms": 43.079497480956725,
+          "p50_ms": 42.665471439249814,
+          "p95_ms": 44.60831547039561,
+          "total_ms": 2929.4058287050575
+        },
+        "7_glue_and_overhead": {
+          "n": 68,
+          "mean_ms": 44.47305686121314,
+          "p50_ms": 44.99180079437792,
+          "p95_ms": 57.66011431696825,
+          "total_ms": 3024.167866562493
+        }
+      },
+      "neural_raw_children_mean_ms": {
+        "consequence_conditioned_score_head": 35.132409973919174,
+        "encoder": 8.721348297138533,
+        "pair_grid_refiner": 7.938767211539123,
+        "head_decision_layer": 7.799153755460044,
+        "spatial_completion_fusion": 5.658999989357064,
+        "pair_conditioned_world_attention": 4.027074079631882,
+        "aux_delta_opportunity_head": 2.3420679088517584,
+        "aux_physical_switch_head": 0.9192501071511823,
+        "rc_encoder": 0.8264261808054632,
+        "fusion_neck": 0.6529481496031889,
+        "aux_comm_residual_head": 0.40692346245872185,
+        "path_evidence_encoder": 0.3972176876713467,
+        "aux_travel_cost_residual_head": 0.25148116230197687,
+        "aux_delta_opportunity_hurdle_head": 0.19443217623869286,
+        "path_refinement": 0.16880983671666505,
+        "score_head": 0.14793375157751143,
+        "score_trunk": 0.14127488590448217,
+        "aux_pair_proj": 0.132435978979201,
+        "aux_pair_norm": 0.02418807878925958
+      }
+    },
+    "lidar_std_3r_numba": {
+      "robots": 3,
+      "online_rgbd": false,
+      "episodes": 1,
+      "total_macro_steps": 15,
+      "system_per_step_ms": {
+        "neural_forward_ms_per_step": 95.03190621035174,
+        "hungarian_decode_ms_per_step": 0.646021612919867,
+        "astar_numba_ms_per_step": 7.859209451513986,
+        "segformer_ms_per_step": 0.0,
+        "depth_proj_ms_per_step": 0.0,
+        "spcr_sync_ms_per_step": 0.0,
+        "habitat_egl_render_ms_per_step": 0.0,
+        "algo_total_ms_per_step_excl_sim": 103.5371372747856
+      },
+      "neural_submodule_steady_ms": {
+        "1_coupled_encoder": {
+          "n": 14,
+          "mean_ms": 10.071505642762142,
+          "p50_ms": 10.077078361064196,
+          "p95_ms": 10.313656233483925,
+          "total_ms": 141.00107899866998
+        },
+        "2_pair_feat_and_trunk": {
+          "n": 14,
+          "mean_ms": 0.7778481231071055,
+          "p50_ms": 0.784249568823725,
+          "p95_ms": 0.7938384602311999,
+          "total_ms": 10.889873723499477
+        },
+        "3_stage1_pairgrid_sinkhorn": {
+          "n": 14,
+          "mean_ms": 6.218826090584376,
+          "p50_ms": 6.2377750291489065,
+          "p95_ms": 6.272463587811217,
+          "total_ms": 87.06356526818126
+        },
+        "4_four_consequence_heads": {
+          "n": 14,
+          "mean_ms": 10.614393179171852,
+          "p50_ms": 10.63558948226273,
+          "p95_ms": 10.899714077822864,
+          "total_ms": 148.60150450840592
+        },
+        "5_visual_hazard_head": {
+          "n": 14,
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "6_stage2_head_decision": {
+          "n": 14,
+          "mean_ms": 41.37731535593048,
+          "p50_ms": 41.27429210348055,
+          "p95_ms": 41.90329696284607,
+          "total_ms": 579.2824149830267
+        },
+        "7_glue_and_overhead": {
+          "n": 14,
+          "mean_ms": 25.972017818795784,
+          "p50_ms": 25.825253396760672,
+          "p95_ms": 29.67961704125628,
+          "total_ms": 363.60824946314096
+        }
+      },
+      "neural_raw_children_mean_ms": {
+        "consequence_conditioned_score_head": 35.04784628915201,
+        "encoder": 8.749230631760188,
+        "pair_grid_refiner": 6.218826090584376,
+        "head_decision_layer": 6.201708414924464,
+        "spatial_completion_fusion": 3.8294931457910155,
+        "pair_conditioned_world_attention": 3.7704824935644865,
+        "aux_delta_opportunity_head": 1.364671700035355,
+        "aux_physical_switch_head": 0.8540180611557194,
+        "rc_encoder": 0.7388598751276731,
+        "fusion_neck": 0.58341513587428,
+        "aux_comm_residual_head": 0.37959336103605373,
+        "path_evidence_encoder": 0.3587415724593614,
+        "aux_travel_cost_residual_head": 0.23160857381299138,
+        "aux_delta_opportunity_hurdle_head": 0.1845258437762303,
+        "path_refinement": 0.1621955639815756,
+        "score_head": 0.12776065185399993,
+        "score_trunk": 0.12329885170661978,
+        "aux_pair_proj": 0.10981935442292265,
+        "aux_pair_norm": 0.023792780536626066
+      }
+    },
+    "lidar_std_5r_numba": {
+      "robots": 5,
+      "online_rgbd": false,
+      "episodes": 1,
+      "total_macro_steps": 10,
+      "system_per_step_ms": {
+        "neural_forward_ms_per_step": 111.91028244017313,
+        "hungarian_decode_ms_per_step": 0.8192401030100882,
+        "astar_numba_ms_per_step": 11.439680436160415,
+        "segformer_ms_per_step": 0.0,
+        "depth_proj_ms_per_step": 0.0,
+        "spcr_sync_ms_per_step": 0.0,
+        "habitat_egl_render_ms_per_step": 0.0,
+        "algo_total_ms_per_step_excl_sim": 124.16920297934364
+      },
+      "neural_submodule_steady_ms": {
+        "1_coupled_encoder": {
+          "n": 9,
+          "mean_ms": 9.871347626257274,
+          "p50_ms": 9.8268500296399,
+          "p95_ms": 10.132651776075363,
+          "total_ms": 88.84212863631546
+        },
+        "2_pair_feat_and_trunk": {
+          "n": 9,
+          "mean_ms": 0.8300407789647579,
+          "p50_ms": 0.8022749098017812,
+          "p95_ms": 0.9643748402595519,
+          "total_ms": 7.470367010682821
+        },
+        "3_stage1_pairgrid_sinkhorn": {
+          "n": 9,
+          "mean_ms": 7.849220548652941,
+          "p50_ms": 7.732802885584533,
+          "p95_ms": 8.312325202859938,
+          "total_ms": 70.64298493787646
+        },
+        "4_four_consequence_heads": {
+          "n": 9,
+          "mean_ms": 12.455233631448614,
+          "p50_ms": 11.635527946054935,
+          "p95_ms": 17.27474755607545,
+          "total_ms": 112.09710268303752
+        },
+        "5_visual_hazard_head": {
+          "n": 9,
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "6_stage2_head_decision": {
+          "n": 9,
+          "mean_ms": 42.829094325295756,
+          "p50_ms": 42.802406125701964,
+          "p95_ms": 43.1117222411558,
+          "total_ms": 385.4618489276618
+        },
+        "7_glue_and_overhead": {
+          "n": 9,
+          "mean_ms": 38.07534552955379,
+          "p50_ms": 37.32530074194074,
+          "p95_ms": 45.62507844530046,
+          "total_ms": 342.6781097659841
+        }
+      },
+      "neural_raw_children_mean_ms": {
+        "consequence_conditioned_score_head": 34.98691678719802,
+        "encoder": 8.498083761272332,
+        "pair_grid_refiner": 7.849220548652941,
+        "head_decision_layer": 7.697819667454395,
+        "spatial_completion_fusion": 4.815680181814565,
+        "pair_conditioned_world_attention": 3.948082772290541,
+        "aux_delta_opportunity_head": 1.9670562404725287,
+        "aux_physical_switch_head": 0.8951885780940453,
+        "rc_encoder": 0.7495830973817242,
+        "fusion_neck": 0.6236807676032186,
+        "aux_comm_residual_head": 0.40072084973669714,
+        "path_evidence_encoder": 0.37776810737947625,
+        "aux_travel_cost_residual_head": 0.24150767260127598,
+        "aux_delta_opportunity_hurdle_head": 0.1869973364389605,
+        "path_refinement": 0.16735209566023615,
+        "score_head": 0.14435787064333758,
+        "score_trunk": 0.136761667413844,
+        "aux_pair_proj": 0.12487599936624368,
+        "aux_pair_norm": 0.02328290914495786
+      }
+    },
+    "lidar_std_7r_numba": {
+      "robots": 7,
+      "online_rgbd": false,
+      "episodes": 1,
+      "total_macro_steps": 12,
+      "system_per_step_ms": {
+        "neural_forward_ms_per_step": 123.98545136040246,
+        "hungarian_decode_ms_per_step": 0.9531220712233335,
+        "astar_numba_ms_per_step": 15.456161209537337,
+        "segformer_ms_per_step": 0.0,
+        "depth_proj_ms_per_step": 0.0,
+        "spcr_sync_ms_per_step": 0.0,
+        "habitat_egl_render_ms_per_step": 0.0,
+        "algo_total_ms_per_step_excl_sim": 140.39473464116313
+      },
+      "neural_submodule_steady_ms": {
+        "1_coupled_encoder": {
+          "n": 11,
+          "mean_ms": 9.959936395964839,
+          "p50_ms": 9.93239798117429,
+          "p95_ms": 10.227937542367727,
+          "total_ms": 109.55930035561323
+        },
+        "2_pair_feat_and_trunk": {
+          "n": 11,
+          "mean_ms": 0.9019146144220774,
+          "p50_ms": 0.8102050051093102,
+          "p95_ms": 1.082232512999326,
+          "total_ms": 9.921060758642852
+        },
+        "3_stage1_pairgrid_sinkhorn": {
+          "n": 11,
+          "mean_ms": 8.035640539178116,
+          "p50_ms": 7.802597945556045,
+          "p95_ms": 8.536439505405724,
+          "total_ms": 88.39204593095928
+        },
+        "4_four_consequence_heads": {
+          "n": 11,
+          "mean_ms": 15.678078444166617,
+          "p50_ms": 12.057717074640095,
+          "p95_ms": 23.820418922696263,
+          "total_ms": 172.4588628858328
+        },
+        "5_visual_hazard_head": {
+          "n": 11,
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "6_stage2_head_decision": {
+          "n": 11,
+          "mean_ms": 43.008360482582994,
+          "p50_ms": 42.981449980288744,
+          "p95_ms": 43.35726046701893,
+          "total_ms": 473.0919653084129
+        },
+        "7_glue_and_overhead": {
+          "n": 11,
+          "mean_ms": 46.401520884087816,
+          "p50_ms": 44.76583597715944,
+          "p95_ms": 63.26455547241494,
+          "total_ms": 510.416729724966
+        }
+      },
+      "neural_raw_children_mean_ms": {
+        "consequence_conditioned_score_head": 35.091219893233344,
+        "encoder": 8.51372982883318,
+        "pair_grid_refiner": 8.035640539178116,
+        "head_decision_layer": 7.746673697097735,
+        "spatial_completion_fusion": 6.205585435964167,
+        "pair_conditioned_world_attention": 4.095729186453602,
+        "aux_delta_opportunity_head": 3.510758915746754,
+        "aux_physical_switch_head": 0.9601384358988567,
+        "rc_encoder": 0.7633853767236526,
+        "fusion_neck": 0.6828211904080077,
+        "aux_comm_residual_head": 0.4291580778292634,
+        "path_evidence_encoder": 0.4053797086023472,
+        "aux_travel_cost_residual_head": 0.26861703107980167,
+        "aux_delta_opportunity_hurdle_head": 0.20809136119417168,
+        "score_head": 0.1704668922519142,
+        "path_refinement": 0.16736746130680497,
+        "score_trunk": 0.15593881041488863,
+        "aux_pair_proj": 0.14945201110094786,
+        "aux_pair_norm": 0.023776622997088867
+      }
+    },
+    "lidar_std_10r_numba": {
+      "robots": 10,
+      "online_rgbd": false,
+      "episodes": 1,
+      "total_macro_steps": 8,
+      "system_per_step_ms": {
+        "neural_forward_ms_per_step": 153.89181201213174,
+        "hungarian_decode_ms_per_step": 1.209150257636793,
+        "astar_numba_ms_per_step": 23.504341952502728,
+        "segformer_ms_per_step": 0.0,
+        "depth_proj_ms_per_step": 0.0,
+        "spcr_sync_ms_per_step": 0.0,
+        "habitat_egl_render_ms_per_step": 0.0,
+        "algo_total_ms_per_step_excl_sim": 178.60530422227126
+      },
+      "neural_submodule_steady_ms": {
+        "1_coupled_encoder": {
+          "n": 7,
+          "mean_ms": 10.132508967737001,
+          "p50_ms": 10.212462861090899,
+          "p95_ms": 10.788420401513577,
+          "total_ms": 70.92756277415901
+        },
+        "2_pair_feat_and_trunk": {
+          "n": 7,
+          "mean_ms": 0.8884820189060909,
+          "p50_ms": 0.8274550782516599,
+          "p95_ms": 1.0958338854834437,
+          "total_ms": 6.219374132342637
+        },
+        "3_stage1_pairgrid_sinkhorn": {
+          "n": 7,
+          "mean_ms": 9.61241255780416,
+          "p50_ms": 9.621729957871139,
+          "p95_ms": 10.295298381242901,
+          "total_ms": 67.28688790462911
+        },
+        "4_four_consequence_heads": {
+          "n": 7,
+          "mean_ms": 17.835434010651493,
+          "p50_ms": 13.729966012760997,
+          "p95_ms": 28.877627383917567,
+          "total_ms": 124.84803807456046
+        },
+        "5_visual_hazard_head": {
+          "n": 7,
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "6_stage2_head_decision": {
+          "n": 7,
+          "mean_ms": 44.683668579507085,
+          "p50_ms": 44.75269606336951,
+          "p95_ms": 44.94271246949211,
+          "total_ms": 312.7856800565496
+        },
+        "7_glue_and_overhead": {
+          "n": 7,
+          "mean_ms": 70.7393058775259,
+          "p50_ms": 64.71123220399022,
+          "p95_ms": 92.74236145429313,
+          "total_ms": 495.17514114268124
+        }
+      },
+      "neural_raw_children_mean_ms": {
+        "consequence_conditioned_score_head": 35.215078154578805,
+        "pair_grid_refiner": 9.61241255780416,
+        "head_decision_layer": 9.298044140450656,
+        "encoder": 8.62538899361555,
+        "spatial_completion_fusion": 8.210505292351757,
+        "pair_conditioned_world_attention": 4.262257733249238,
+        "aux_delta_opportunity_head": 3.485974855720997,
+        "aux_physical_switch_head": 0.9851531524743352,
+        "rc_encoder": 0.8211767001609717,
+        "fusion_neck": 0.6859432739604797,
+        "aux_comm_residual_head": 0.43199954754007713,
+        "path_evidence_encoder": 0.40479228898350683,
+        "aux_travel_cost_residual_head": 0.26394157404346125,
+        "aux_delta_opportunity_hurdle_head": 0.19560185527162893,
+        "score_head": 0.17054628447762557,
+        "path_refinement": 0.16958915096308505,
+        "score_trunk": 0.14784256927669048,
+        "aux_pair_proj": 0.142701602141772,
+        "aux_pair_norm": 0.023556407541036606
+      }
+    }
+  }
+}

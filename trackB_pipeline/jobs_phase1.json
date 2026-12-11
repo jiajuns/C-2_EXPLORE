@@ -1,0 +1,658 @@
+[
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 700,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 701,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 702,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 703,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 704,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 705,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 706,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 707,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 3,
+"driver": "hungarian",
+"shard": 708,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 709,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 710,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 711,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 712,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 713,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 714,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 715,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 716,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 4,
+"driver": "hungarian",
+"shard": 717,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 718,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 719,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 720,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 721,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 722,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 723,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 724,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 725,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 6,
+"driver": "hungarian",
+"shard": 726,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 2,
+"driver": "hungarian",
+"shard": 727,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 2,
+"driver": "hungarian",
+"shard": 728,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 2,
+"driver": "hungarian",
+"shard": 729,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 2,
+"driver": "hungarian",
+"shard": 730,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 2,
+"driver": "hungarian",
+"shard": 731,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 8,
+"driver": "hungarian",
+"shard": 732,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00269_JNiWU5TZLtt_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00598_mt9H8KcxRKD_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00638_iePHCSf119p_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00626_XiJhRLvpKpX_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00662_aRKASs4e8j1_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00254_YMNvYDhK8mB_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00022_gmuS7Wgsbrx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00326_u9rPN5cHWBg_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00327_xgLmjqzoAzF_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00758_HfMobPm86Xn_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 8,
+"driver": "hungarian",
+"shard": 733,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00434_L5QEsaVqwrY_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00294_PPTLa8SkUfo_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00149_UuwwmrTsfBN_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00258_2Pc8W48bu21_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00732_Z2DQddYp1fn_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00591_JptJPosx1Z6_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00539_zUG6FL9TYeR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00168_bHKTDQFJxTw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00404_QN2dRqwd84J_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00444_sX9xad6ULKc_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 8,
+"driver": "hungarian",
+"shard": 734,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00567_KjZrPggnHm8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00378_DqJKU7YU7dA_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00238_j6fHrce9pHR_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00624_ooq3SnvC79d_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00417_nGhNxKrgBPb_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00744_1S7LAXRdDqK_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00141_iigzG1rtanx_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00099_226REUyJh2K_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00188_dQrLTxHvLXU_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00172_bB6nKqfsb1z_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 8,
+"driver": "hungarian",
+"shard": 735,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00081_5biL7VEkByM_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00207_FRQ75PjD278_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00582_TYDavTf8oyy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00463_URjpCob8MGw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00251_wsAYBFtQaL7_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00177_VSxVP19Cdyw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00696_DsEJeNPcZtE_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00313_PE6kVEtrxtj_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00487_erXNfWVjqZ8_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00664_u5atqC7vRCY_auto/map.yaml"
+]
+},
+{
+"split": "train",
+"R": 8,
+"driver": "hungarian",
+"shard": 736,
+"scenes": [
+"/data/e1b_work/maps/hm3d_00382_S7uMvxjBVZq_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00386_b3WpMbPFB6q_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00016_qk9eeNeR4vw_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00669_DNWbUAJYsPy_auto/map.yaml",
+"/data/e1b_work/maps/hm3d_00547_9h5JJxM6E5S_auto/map.yaml"
+]
+}
+]

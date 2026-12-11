@@ -1,0 +1,10 @@
+{
+  "n_total_buildings": 120,
+  "n_blindspot_buildings": 45,
+  "n_extra_topology_buildings": 75,
+  "zero_overlap_dev16": true,
+  "zero_overlap_hm3dval": true,
+  "driver_lineage": "v13_causal_p1_only_zero_trackA_zero_champion",
+  "n_jobs": 51,
+  "n_episodes": 495
+}

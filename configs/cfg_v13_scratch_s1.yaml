@@ -1,0 +1,800 @@
+claim_boundary: No deployment until Gain, Travel, Communication Risk and Target-Switching
+  Risk each pass held-out same-checkpoint full-minus-no-head Score/Hungarian gain
+  for seeds 1/2/3; Reachability, Detour and Occupancy are internal world-model predictions
+  only.
+conditioned_score_calibration:
+  decision_audit_policy_source: score_head_template_checkpoint
+  frozen_prediction_heads:
+  - opportunity
+  - travel_cost_residual
+  - comm_residual
+  - physical_switch
+  frozen_score_head_template: true
+  physical_checkpoint_sha256: 7ebeeaebc706b1bef29f776c435a69c0433bf67b32a958ba98aea8e16faf94bc
+  physical_head_runtime_settings_source: physical_checkpoint
+  schema: validated_physical_scorehead_rebind.v1
+  score_head_template_checkpoint_sha256: a8e0751688be99bc4c2b274d3de6d6b2368ccd4f981db4e9adaf82068ca4a217
+  trained_on_evaluation_panel: false
+features:
+  raw_action: 2
+  raw_frontier: 20
+  raw_history_step: 194
+  raw_robot: 23
+  raw_visited: 14
+formal_protocol:
+  closed_loop:
+    consequence_inputs: auto
+    environment_seeds:
+    - 0
+    - 1
+    - 2
+    evaluator: scripts/evaluate_rollout_behavior.py
+    matched_baselines:
+    - costutil_b2
+    - hungarian_rule
+    realism_profile: guohua_v3_frontier_navmesh
+    require_comm_delivery: true
+    require_live_resource_belief: true
+    require_strict_map_delivery: true
+    require_visual_world_belief: true
+    required_scene_paired_metrics:
+    - coverage_auc
+    - coverage_at_T
+    - time_to_90
+    - path_length
+    - stagnation_count
+    - assignment_switches
+  fixed_split_seed: 1
+  init_anchor_sha256: 7ebeeaebc706b1bef29f776c435a69c0433bf67b32a958ba98aea8e16faf94bc
+  same_checkpoint_for_all_heads_and_assignment: true
+  save_every_epochs: 1
+  test35:
+    assignment_and_prediction_checkpoint_must_match: true
+    bootstrap_repetitions: 10000
+    evaluator: scripts/evaluate_world_evidence_environment_panel.py
+    geometry_base_hard_only: true
+    heldout_start_index: 400
+    panel_size: 15
+    residual_logit_bound: 2.0
+  training_seeds:
+  - 1
+  - 2
+  - 3
+four_head_repair_materialization:
+  dropped_optimizer_lr_multipliers:
+  - consequence_conditioned_score_head.independent_boundary_calibration.
+  epochs: 40
+  estimands:
+    communication: k_step_mean_residual_v1
+    coverage: target_local_unknown_to_known_gain
+    switching: paired_keep_vs_switch_physical_outcomes
+    travel: executed_cost_residual_v1
+  revived_retired_semantic_keys:
+  - spatial_completion_fusion.completion.semantic_affordance.opportunity_delta_head.weight
+  schema: four_head_repair_config_materialization.v1
+  seed: 1
+  semantic_early_stopping_disabled: true
+  semantic_overlay_trainable: false
+  source_checkpoint: /home/aslam/semantic_seed3_vis.pt
+  source_checkpoint_sha256: 189c3b045a2165b88c4ac2e73261d40f6de48648887b078749c13ed5b122874b
+  source_config_sha256: 1081d8b05da3b3ab16922060943da8de1b6064bfc940b8f34f6d55e0a0940222
+  split_seed: 27
+  strict_heads:
+  - opportunity
+  - travel_cost_residual
+  - comm_residual
+  - physical_switch
+  train_only_prefixes:
+  - aux_delta_opportunity_head.
+  - aux_travel_cost_residual_head.
+  - aux_comm_residual_head.
+  - aux_physical_switch_head.
+  - pair_conditioned_world_attention.
+  - spatial_completion_fusion.
+joint_all_head_selection:
+  canonical_consequence_heads:
+    communication_risk: comm_residual
+    coverage_gain: opportunity
+    target_switching_risk: physical_switch
+    travel_cost: travel_cost_residual
+  checkpoint_pattern: model_last_epoch_{epoch:03d}.pt
+  deployment_decoder_contract:
+    assignment_decode: hungarian
+    comm_penalty_beta: 0.0
+    consequence_rerank_weight: 0.0
+    hungarian_input: decode_assignment.effective_scores
+    prevent_all_noop_livelock: false
+    private_score_enabled: false
+    schema: outcome_decomposed_decoder_contract.v1
+    switch_advantage_enabled: false
+    switch_penalty_alpha: 0.0
+  hard_gates:
+  - direction: max
+    group: assignment
+    metric: assignment_pair_acc
+    min_oriented_delta_from_reference: 0.0
+    min_value: 0.4
+    name: assignment_pair
+  - direction: max
+    group: assignment
+    metric: assignment_exact_match_rate
+    min_value: 0.2
+    name: assignment_exact
+  - direction: max
+    group: score
+    metric: score_pair_acc_eps
+    min_oriented_delta_from_reference: 0.0
+    min_value: 0.5
+    name: public_score_pair
+  - direction: min
+    group: opportunity
+    max_value: 0.6
+    metric: opportunity_physical_rmse_over_std
+    name: opportunity_rmse
+  - direction: max
+    group: opportunity
+    metric: opportunity_rank_acc
+    min_value: 0.78
+    name: opportunity_rank
+  - direction: min
+    group: reachability
+    max_value: 0.3
+    metric: spatial_reachability_bce
+    min_oriented_delta_from_reference: 0.0
+    name: reachability_bce
+  - direction: min
+    group: reachability
+    max_value: 0.08
+    metric: spatial_reachability_brier
+    name: reachability_brier
+  - direction: min
+    group: reachability
+    max_value: 0.12
+    metric: spatial_reachability_ece
+    name: reachability_ece
+  - direction: max
+    group: reachability
+    metric: spatial_reachability_positive_cells
+    min_value: 30.0
+    name: reachability_positive_cells
+  - direction: max
+    group: reachability
+    metric: spatial_reachability_negative_cells
+    min_value: 5.0
+    name: reachability_negative_cells
+  - direction: max
+    group: reachability
+    metric: spatial_reachability_positive_recall
+    min_value: 0.8
+    name: reachability_positive_recall
+  - direction: max
+    group: reachability
+    metric: spatial_reachability_negative_recall
+    min_value: 0.5
+    name: reachability_negative_recall
+  - direction: max
+    group: reachability
+    metric: spatial_reachability_balanced_accuracy
+    min_value: 0.65
+    name: reachability_balanced_accuracy
+  - direction: min
+    group: detour
+    metric: spatial_detour_censored_loss
+    min_oriented_delta_from_reference: 0.0
+    name: detour_non_degradation
+  - direction: max
+    group: detour
+    metric: spatial_detour_positive_measured_cells
+    min_value: 10.0
+    name: detour_positive_cells
+  - direction: min
+    group: detour
+    max_value: 0.25
+    metric: spatial_detour_positive_mae_m
+    min_oriented_delta_from_reference: 0.0
+    name: detour_positive_mae
+  - direction: min
+    group: travel
+    max_value: 0.6
+    metric: travel_cost_rmse_over_std
+    min_oriented_delta_from_reference: 0.0
+    name: travel_rmse
+  - direction: max
+    group: travel
+    metric: travel_cost_rank_acc
+    min_oriented_delta_from_reference: 0.0
+    min_value: 0.78
+    name: travel_rank
+  - direction: max
+    group: travel
+    metric: travel_cost_cells
+    min_value: 30.0
+    name: travel_supervised_cells
+  - direction: min
+    group: comm
+    max_value: 0.85
+    metric: comm_risk_rmse_over_std
+    min_oriented_delta_from_reference: 0.0
+    name: comm_rmse
+  - direction: max
+    group: comm
+    metric: comm_risk_rank_acc
+    min_oriented_delta_from_reference: 0.0
+    min_value: 0.6
+    name: comm_rank
+  - direction: max
+    group: comm
+    metric: comm_risk_cells
+    min_value: 30.0
+    name: comm_supervised_cells
+  - direction: max
+    group: occupancy
+    metric: spatial_occupancy_auprc
+    min_oriented_delta_from_reference: -0.005
+    min_value: 0.98
+    name: occupancy_auprc
+  - direction: min
+    group: occupancy
+    max_value: 0.03
+    metric: spatial_occupancy_brier
+    min_oriented_delta_from_reference: 0.0
+    name: occupancy_brier
+  - direction: max
+    group: semantic
+    metric: spatial_semantic_top1_accuracy
+    min_oriented_delta_from_reference: 0.0
+    min_value: 0.12
+    name: semantic_top1
+  - direction: min
+    group: semantic
+    metric: spatial_semantic_multinomial_nll
+    min_oriented_delta_from_reference: 0.0
+    name: semantic_nll_non_degradation
+  - direction: min
+    group: semantic
+    max_value: 0.05
+    metric: spatial_semantic_brier
+    min_oriented_delta_from_reference: -0.001
+    name: semantic_brier
+  - direction: min
+    group: physical_switch
+    max_value: 0.85
+    metric: physical_switch_risk_rmse_over_std
+    name: physical_switch_risk_rmse
+  - direction: max
+    group: physical_switch
+    metric: physical_switch_risk_rank_acc
+    min_value: 0.6
+    name: physical_switch_risk_rank
+  - direction: min
+    group: physical_switch
+    max_value: 1.0
+    metric: physical_switch_component_nrmse_by_physical_scale_mean
+    name: physical_switch_component_rmse
+  - direction: max
+    group: physical_switch
+    metric: physical_switch_component_rank_acc_mean
+    min_value: 0.6
+    name: physical_switch_component_rank
+  - direction: max
+    group: physical_switch
+    metric: physical_switch_risk_cells
+    min_value: 10.0
+    name: physical_switch_cells
+  - direction: max
+    group: physical_switch
+    metric: physical_switch_risk_rank_pairs
+    min_value: 10.0
+    name: physical_switch_risk_rank_pairs
+  - direction: min
+    group: physical_switch
+    max_value: 0.0
+    metric: physical_switch_zero_control_max_abs
+    name: physical_switch_zero_control
+  multiseed_acceptance:
+    champion_tiebreak:
+    - direction: max
+      metric: assignment_pair_acc
+    - direction: min
+      metric: opportunity_physical_rmse_over_std
+    - direction: min
+      metric: travel_cost_rmse_over_std
+    - direction: min
+      metric: comm_risk_rmse_over_std
+    - direction: min
+      metric: physical_switch_risk_rmse_over_std
+    fixed_split_seed: 1
+    max_population_std:
+      assignment_pair_acc: 0.03
+      comm_risk_rank_acc: 0.02
+      comm_risk_rmse_over_std: 0.03
+      opportunity_physical_rmse_over_std: 0.03
+      opportunity_rank_acc: 0.02
+      physical_switch_component_nrmse_by_physical_scale_mean: 0.05
+      physical_switch_component_rank_acc_mean: 0.03
+      physical_switch_risk_rank_acc: 0.02
+      physical_switch_risk_rmse_over_std: 0.03
+      score_pair_acc_eps: 0.03
+      spatial_detour_censored_loss: 0.2
+      spatial_detour_positive_mae_m: 0.1
+      spatial_occupancy_auprc: 0.005
+      spatial_occupancy_brier: 0.005
+      spatial_reachability_balanced_accuracy: 0.05
+      spatial_reachability_bce: 0.03
+      spatial_semantic_brier: 0.002
+      spatial_semantic_multinomial_nll: 0.2
+      spatial_semantic_top1_accuracy: 0.02
+      travel_cost_rank_acc: 0.02
+      travel_cost_rmse_over_std: 0.03
+    required_seeds:
+    - 1
+    - 2
+    - 3
+  outcome_intervention_report_schema: consequence_score_fusion_hungarian_interventions_v1
+  outcome_intervention_scope: public_score_bare_hungarian
+  outcome_score_benefit_gate:
+    bootstrap_repetitions: 10000
+    bootstrap_seed: 20260728
+    bootstrap_unit: scene
+    min_samples_per_head: 10
+    min_scene_count: 3
+    minimum_scene_macro_gain:
+      assignment_pair_acc_delta: 0.01
+      score_pair_acc_delta: 0.01
+      teacher_team_score_gain: 0.01
+    required_positive_ci95_low_metrics:
+    - teacher_team_score_gain
+    required_positive_mean_metrics:
+    - teacher_team_score_gain
+    - score_pair_acc_delta
+    - assignment_pair_acc_delta
+    schema: outcome_head_score_benefit.v1
+  pareto_metrics:
+  - direction: max
+    metric: assignment_pair_acc
+  - direction: max
+    metric: score_pair_acc_eps
+  - direction: min
+    metric: opportunity_physical_rmse_over_std
+  - direction: max
+    metric: opportunity_rank_acc
+  - direction: min
+    metric: spatial_reachability_bce
+  - direction: max
+    metric: spatial_reachability_balanced_accuracy
+  - direction: min
+    metric: spatial_detour_censored_loss
+  - direction: min
+    metric: spatial_detour_positive_mae_m
+  - direction: min
+    metric: travel_cost_rmse_over_std
+  - direction: max
+    metric: travel_cost_rank_acc
+  - direction: min
+    metric: comm_risk_rmse_over_std
+  - direction: max
+    metric: comm_risk_rank_acc
+  - direction: max
+    metric: spatial_occupancy_auprc
+  - direction: min
+    metric: spatial_occupancy_brier
+  - direction: max
+    metric: spatial_semantic_top1_accuracy
+  - direction: min
+    metric: spatial_semantic_multinomial_nll
+  - direction: min
+    metric: spatial_semantic_brier
+  - direction: min
+    metric: physical_switch_risk_rmse_over_std
+  - direction: max
+    metric: physical_switch_risk_rank_acc
+  - direction: min
+    metric: physical_switch_component_nrmse_by_physical_scale_mean
+  - direction: max
+    metric: physical_switch_component_rank_acc_mean
+  primary_direction: max
+  primary_metric: assignment_pair_acc
+  reference_epoch: 0
+  require_all_epoch_checkpoints: true
+  require_outcome_intervention_report: true
+  require_semantic_baseline_report: true
+  require_trained_epoch: true
+  required_groups:
+  - assignment
+  - score
+  - opportunity
+  - reachability
+  - detour
+  - travel
+  - comm
+  - occupancy
+  - semantic
+  - physical_switch
+  schema: joint_all_head_checkpoint_selection.v1
+loss:
+  comm: 1.0
+  comm_mode: logit_residual
+  comm_residual_l2_beta: 0.01
+  comm_residual_zero_init: true
+  comm_rule_logit_bias: 0.40314629673957825
+  comm_rule_logit_scale: 0.20600943267345428
+  compute: 0.0
+  energy: 0.0
+  event: 0.0
+  lambda_aux: 1.0
+  lambda_outcome_score_benefit: 0.0
+  lambda_rule_score: 0.0
+  lambda_score_ce: 1.0
+  lambda_score_kl: 0.5
+  lambda_score_rank: 0.0
+  opportunity: 1.0
+  opportunity_label_scale: 5.487022876739502
+  opportunity_mode: signed_regression
+  opportunity_physical_label_scale: 5.487022876739502
+  opportunity_rank_beta: 0.3
+  opportunity_target_transform: signed_sqrt
+  outcome_score_base_residual_distillation_weight: 0.0
+  outcome_score_benefit_assignment_weight: 1.0
+  outcome_score_benefit_detach_counterfactual: false
+  outcome_score_benefit_margin: 0.01
+  outcome_score_benefit_pair_weight: 1.0
+  outcome_score_benefit_sinkhorn_iters: 20
+  outcome_score_benefit_sinkhorn_tau: 0.1
+  outcome_score_benefit_team_utility_weight: 1.0
+  outcome_score_contribution_distillation_normalization: target_max_abs
+  outcome_score_contribution_distillation_scale_floor: 0.05
+  outcome_score_contribution_distillation_weight: 0.05
+  outcome_score_reliability_calibration_log_space: false
+  outcome_score_reliability_calibration_nonunit_weight: 1.0
+  outcome_score_reliability_calibration_target_mode: binary_non_harmful
+  outcome_score_reliability_calibration_weight: 0.0
+  path_length: 1.0
+  physical_switch: 1.0
+  remaining: 0.0
+  score_rank_eps: 0.05
+  score_rank_margin: 0.0
+  switch_risk: 0.0
+  tau_rule: 3.0
+  tau_student: 1.0
+  teacher_temperature: 0.5
+  valid: 0.0
+model:
+  active_aux_heads:
+  - opportunity
+  - travel_cost_residual
+  - comm_residual
+  - physical_switch
+  camera_evidence_v12:
+    dropout_p: 0.3
+    dropout_seed: 12012
+    emb_dim: 32
+    enabled: true
+    feature_dim: 10
+    hazard_head:
+      camera_input: true
+      cost_coefficients:
+      - 1.0
+      - 0.5
+      - 0.0
+      - 1.0
+      detach_score_mid: true
+      enabled: true
+      hidden: 128
+      outcome_coefficients:
+      - 0.25
+      - 1.0
+      - 0.1
+      outcome_scales:
+      - 1.0
+      - 1.0
+      - 5.0
+      weight_init: 0.1
+      weight_param: softplus
+    hidden: 64
+    missing_policy: error
+    refiner_input: true
+    score_readout: true
+    camera_field: camera_mech_pair
+  cleared_class_index: 1
+  comm_quality_mode: residual
+  comm_residual_alpha: 0.2
+  comm_residual_direct_pair_input: true
+  comm_residual_direct_rule_input: true
+  comm_residual_geometry_dim: 8
+  comm_residual_geometry_input: true
+  comm_residual_rule_input_scale: 1.0
+  compute_cost_mode: hurdle
+  consequence_conditioned_score_head_architecture: deconfounded_masked_independent_centered_boundary_linear_v18
+  consequence_conditioned_score_head_detach_consequences: true
+  consequence_conditioned_score_head_enabled: true
+  consequence_conditioned_score_head_hidden: 192
+  consequence_conditioned_score_head_initial_sensitivities:
+    communication_risk: 3.0
+    coverage_gain: 1.0
+    target_switching_risk: 8.0
+    travel_cost: 0.25
+  consequence_conditioned_score_head_residual_bound: 20.0
+  consequence_conditioned_score_head_scales:
+    communication_risk: 1.0
+    coverage_gain: 5.487022876739502
+    target_switching_risk: 1.0
+    travel_cost: 5.0
+  consequence_score_fusion_enabled: false
+  d_aux_head_input: 192
+  d_aux_pair_features: 28
+  d_frontier: 64
+  d_fusion: 192
+  d_head_hidden: 128
+  d_message: 64
+  d_path_context: 192
+  d_rc_context: 192
+  d_rc_hidden: 512
+  d_robot: 128
+  d_score_mid: 192
+  d_temporal: 192
+  d_trunk_hidden: 384
+  d_visited: 32
+  dropout: 0.1
+  fusion_num_heads: 4
+  fusion_num_layers: 1
+  history_max_seq_len: 20
+  history_state_dim: 194
+  num_heads: 4
+  opportunity_direct_pair_input: false
+  opportunity_geometry_input: false
+  opportunity_patch_base_channels: 16
+  opportunity_patch_channels: 10
+  opportunity_patch_eligible_channel: 3
+  opportunity_patch_input: true
+  opportunity_patch_pooling_scale: 5
+  opportunity_patch_prior: 0.015
+  opportunity_patch_resolution_m: 0.5
+  opportunity_patch_size: 80
+  opportunity_team_context_dim: 8
+  opportunity_team_context_input: true
+  opportunity_team_logit_residual: true
+  opportunity_visibility_input: false
+  outcome_decomposed_score_enabled: false
+  pair_grid_refiner:
+    base_loops: 3
+    heads: 4
+    max_loops: 8
+    width: 64
+  pair_grid_refiner_enabled: true
+  physical_switch_channel_risk: false
+  physical_switch_dropout: 0.0
+  physical_switch_evidence_dim: 18
+  physical_switch_expert_input: true
+  physical_switch_expert_scales:
+  - 25.0
+  - 5.0
+  - 1.0
+  physical_switch_expert_sidecar_input: false
+  physical_switch_hidden: 192
+  physical_switch_keep_match_contract: nearest_then_action_v2
+  physical_switch_public_keep_input_contract: decision_layer_explicit_v1
+  physical_switch_travel_input_scale_m: 5.0
+  prediction_head_version: v2
+  raw_frontier: 20
+  rc_max_seq_len: 20
+  rc_num_heads: 4
+  rc_num_layers: 1
+  spatial_base_channels: 32
+  spatial_completion_arm: full
+  spatial_completion_consequence_fusion_enabled: true
+  spatial_completion_enabled: true
+  spatial_completion_g_depth: 1.0
+  spatial_completion_g_feat: 1.0
+  spatial_completion_g_map: 1.0
+  spatial_completion_g_sem: 1.0
+  spatial_completion_g_vis: 1.0
+  spatial_completion_mask_content_fields:
+  - semantic_patch
+  spatial_completion_mask_geometry_content: false
+  spatial_completion_shuffle_fields:
+  - semantic_patch
+  spatial_depth_channels: 2
+  spatial_depth_residual_logit_bound: 2.0
+  spatial_embedding_dim: 32
+  spatial_feature_channels: 16
+  spatial_feature_residual_logit_bound: 2.0
+  spatial_geometry_base_hard_only: true
+  spatial_geometry_channels: 7
+  spatial_pair_conditioned_world_attention_enabled: true
+  spatial_semantic_affordance_dropout: 0.0
+  spatial_semantic_affordance_enabled: true
+  spatial_semantic_affordance_input_indices:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  spatial_semantic_affordance_target_indices:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  spatial_semantic_channels: 17
+  spatial_semantic_opportunity_delta_enabled: true
+  spatial_semantic_opportunity_delta_fusion_enabled: false
+  spatial_semantic_score_delta_enabled: false
+  spatial_semantic_to_consequence_readouts: false
+  spatial_semantic_to_occupancy: false
+  spatial_world_attention_dim: 64
+  spatial_world_attention_dropout: 0.0
+  spatial_world_attention_heads: 4
+  spatial_world_attention_token_grid_size: 8
+  spatial_world_detour_log_residual_bound: 0.5
+  spatial_world_physical_semantic_bound: 0.25
+  spatial_world_reachability_logit_residual_bound: 2.0
+  spatial_world_representation_residual_scale: 1.0
+  travel_cost_input_scale_m: 5.0
+offline_training:
+  allow_new_head_prefixes:
+  - aux_delta_opportunity_head.
+  - aux_travel_cost_residual_head.
+  - aux_comm_residual_head.
+  - aux_physical_switch_head.
+  - pair_conditioned_world_attention.
+  - spatial_completion_fusion.
+  - pair_grid_refiner.
+  - camera_evidence_v12.
+  allow_retired_source_keys:
+  - consequence_score_fusion.fixed_consequence_scales
+  - consequence_score_fusion.consequence_signs
+  - consequence_score_fusion.fixed_max_weights
+  - consequence_score_fusion.resource_gate.weight
+  - consequence_score_fusion.resource_gate.bias
+  batch_size: 1
+  epochs: 15
+  four_head_repair:
+    enabled: false
+    mode: full_four_head
+    schema: four_head_repair.v1
+  freeze_backbone_epochs: 0
+  gradient_conflict_mode: none
+  ignore_spatial_targets: true
+  include_initialized_checkpoint_in_selection: false
+  lr: 0.0003
+  num_workers: 0
+  optimizer_lr_multipliers:
+    camera_evidence_v12.hazard_weight_raw: 10.0
+  optimizer_weight_decay: 0.0001
+  per_head_best_metrics: {}
+  seed: 1
+  semantic_early_stopping:
+    baseline_grace_epochs: 30
+    baseline_source: initialized_validation_reference
+    enabled: false
+    metric: spatial_semantic_top1_accuracy
+    min_delta: 0.001
+    min_epochs: 30
+    mode: max
+    patience: 30
+  semantic_residual_scale_anchor_mode: 'off'
+  shuffle: true
+  split_by: scene
+  split_seed: 27
+  train_also_module_prefixes: []
+  train_only_frozen_modules_eval: false
+  train_only_head_prefixes: []
+  travel_residual_anchor_mode: learned_residual_v1
+  v12:
+    camera_dropout_p: null
+    hazard_loss_weight: 1.0
+    log_every: 50
+    outcome_loss_weight: 0.5
+    synth_zero_camera: false
+  val_ratio: 0.2
+  warmup_trainable_prefixes: []
+outcome_supervision_preflight:
+  min_train_assignment_assigned_multi_candidate_rows: 100
+  min_train_assignment_support_scenes: 8
+  min_train_comm_fresh_cells: 80
+  min_train_detour_positive_cells: 50
+  min_train_detour_positive_scenes: 3
+  min_train_occupancy_supervised_bins: 10000
+  min_train_occupancy_support_scenes: 8
+  min_train_physical_switch_required_cells: 60
+  min_train_physical_switch_support_samples: 25
+  min_train_physical_switch_support_scenes: 8
+  min_train_reachability_negative_cells: 10
+  min_train_reachability_negative_scenes: 3
+  min_train_scalar_head_cells: 100
+  min_train_scenes: 8
+  min_train_score_support_scenes: 8
+  min_train_score_supported_pairs: 100
+  min_train_semantic_supervised_bins: 10000
+  min_train_semantic_support_scenes: 8
+  min_val_assignment_assigned_multi_candidate_rows: 30
+  min_val_assignment_support_scenes: 3
+  min_val_comm_fresh_cells: 20
+  min_val_detour_positive_cells: 10
+  min_val_detour_positive_scenes: 2
+  min_val_occupancy_supervised_bins: 2500
+  min_val_occupancy_support_scenes: 3
+  min_val_physical_switch_required_cells: 20
+  min_val_physical_switch_support_samples: 10
+  min_val_physical_switch_support_scenes: 3
+  min_val_reachability_negative_cells: 5
+  min_val_reachability_negative_scenes: 2
+  min_val_scalar_head_cells: 30
+  min_val_scenes: 3
+  min_val_score_support_scenes: 3
+  min_val_score_supported_pairs: 30
+  min_val_semantic_supervised_bins: 2500
+  min_val_semantic_support_scenes: 3
+  score_nontie_epsilon: 0.05
+target_scales:
+  battery_drain: 10.0
+  comm_quality: 1.0
+  compute_cost: 100.0
+  future_coverage_gain: 0.05
+  future_executed_path_length: 5.0
+  future_progress_rate: 1.0
+  nominal_motion_energy_wh: 5.0
+  physical_switch_components:
+    comm_risk_delta: 0.10247133672237396
+    local_gain_delta_m2: 4.9087114334106445
+    progress_rate_delta: 0.5166109090738601
+    remaining_distance_delta_m: 4.269133567810059
+    travel_cost_delta_m: 6.389034686926297
+  remaining_distance: 5.0
+targets:
+  assignment_selection_metric: assignment_pair_acc
+  assignment_selection_mode: max
+  communication_risk_target: k_step_mean_residual_v1
+  energy_target: nominal_motion_energy_wh
+  four_consequence_teacher_score:
+    base_communication_risk_weight: 0.3
+    base_teacher: existing_per_row_utility_gain_travel_comm
+    communication_risk_weight: 3.0
+    enabled: true
+    schema: four_consequence_teacher_score.v2
+    switch_risk_normalization: physical_unit_interval
+    switch_risk_weight: 8.0
+    teacher_scores_used_as_student_input: false
+  opportunity_target: target_local_unknown_to_known_gain
+  opportunity_target_mask: target_local_unknown_to_known_gain_mask
+  physical_switch_prediction_max_risk_rmse_over_std: 0.85
+  physical_switch_risk_severity_scale_multiplier: 2.0
+  physical_switch_risk_target: adverse_magnitude_tanh
+  prediction_selection_metric: opportunity_rmse_over_std
+  prediction_selection_mode: min
+  require_nonempty_opportunity_supervision: true
+  selection_metric: assignment_pair_acc
+  selection_mode: max
+  semantic_selection_metric: spatial_semantic_multinomial_nll
+  semantic_selection_mode: min
+  travel_cost_target: executed_cost_residual_v1
+teacher_score_target_contract:
+  original_rollout_scores_retained_for_provenance: true
+  require_pre_reteacher_scores: true
+  required_teacher_gain_key: target_local_unknown_to_known_gain
+  required_teacher_norm_mode: per_row
+  schema: joint_all_head_teacher_score_target.v1
+  source: measured_consequence_utility_reteacher
+training:
+  gamma: 0.99
+  max_episodes: 1000
+  max_steps: 128
+  use_v22_loss: true
+training_stage: v13_from_scratch_zero_overlap

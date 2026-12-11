@@ -1,0 +1,16 @@
+/data/e1b_work/maps/hm3d_00105_xWvSkKiWQpC_auto/map.yaml
+/data/e1b_work/maps/hm3d_00155_iLDo95ZbDJq_auto/map.yaml
+/data/e1b_work/maps/hm3d_00210_j2EJhFEQGCL_auto/map.yaml
+/data/e1b_work/maps/hm3d_00250_U3oQjwTuMX8_auto/map.yaml
+/data/e1b_work/maps/hm3d_00025_ixTj1aTMup2_auto/map.yaml
+/data/e1b_work/maps/hm3d_00150_LcAd9dhvVwh_auto/map.yaml
+/data/e1b_work/maps/hm3d_00720_8B43pG641ff_auto/map.yaml
+/data/e1b_work/maps/hm3d_00685_ENiCjXWB6aQ_auto/map.yaml
+/data/e1b_work/maps/hm3d_00440_wPLokgvCnuk_auto/map.yaml
+/data/e1b_work/maps/hm3d_00475_g7hUFVNac26_auto/map.yaml
+/data/e1b_work/maps/hm3d_00020_XYyR54sxe6b_auto/map.yaml
+/data/e1b_work/maps/hm3d_00255_NGyoyh91xXJ_auto/map.yaml
+/data/e1b_work/maps/hm3d_00330_WhNyDTnd9g5_auto/map.yaml
+/data/e1b_work/maps/hm3d_00205_NEVASPhcrxR_auto/map.yaml
+/data/e1b_work/maps/hm3d_00750_E1NrAhMoqvB_auto/map.yaml
+/data/e1b_work/maps/hm3d_00135_HeSYRw7eMtG_auto/map.yaml

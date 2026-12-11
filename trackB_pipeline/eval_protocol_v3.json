@@ -1,0 +1,89 @@
+{
+  "protocol_id": "c2_explore_eval_protocol_v7_20261208",
+  "freeze_tag": "v13-coupled-freeze-v7",
+  "validation_set_name": "Dev16 (Legacy Regression & Smoke-Test Set, HM3D-train IDs 20..750; NEVER used for Track B checkpoint/seed selection or primary paper tables)",
+  "primary_test_sets_run_once": {
+    "HM3D-val": {
+      "total_buildings": 100,
+      "blindspot_subset_online_rgbd": 25,
+      "panel": "trackB_pipeline/test_hm3dval_panel.txt"
+    },
+    "MP3D": {
+      "total_buildings": 90,
+      "blindspot_subset_online_rgbd": 69,
+      "panel": "trackB_pipeline/test_mp3d_panel.txt"
+    },
+    "HSSD": {
+      "total_buildings": 168,
+      "blindspot_subset_online_rgbd": 111,
+      "legacy_v12d_cached_subset": 103,
+      "panel": "trackB_pipeline/test_hssd_panel.txt"
+    },
+    "total_external_buildings": 358,
+    "total_blindspot_online_rgbd": 205
+  },
+  "formal_blindspot_sensor_mode": "strict_online_rgbd (--strict-online-rgbd, zero disk segcache fallback, pre-enqueue per-step RGB-D capture)",
+  "training_seeds_all_reported_equally": [
+    1,
+    2,
+    3
+  ],
+  "comm_regimes_all_reported": [
+    {
+      "name": "ideal",
+      "loss_pct": 0,
+      "latency_ms": 0
+    },
+    {
+      "name": "comm30",
+      "loss_pct": 30,
+      "latency_ms": 500
+    },
+    {
+      "name": "comm50",
+      "loss_pct": 50,
+      "latency_ms": 1000
+    },
+    {
+      "name": "comm80",
+      "loss_pct": 80,
+      "latency_ms": 2000
+    }
+  ],
+  "canonical_inference_config": {
+    "brake_mode": "learned_clean_revocable",
+    "auto_revoke_after": 2,
+    "invalid_depth_feat": "off",
+    "lookahead_damping_beta": 0.35,
+    "lookahead_keep_weight": 0.0,
+    "alloc_geodesic": 1,
+    "alloc_geodesic_ds": 2,
+    "alloc_geodesic_fine_fallback_ds1": true,
+    "bayes_intervention": 1,
+    "node_pose_conf_feat": 1,
+    "head_decision_layer_include_hazard": false,
+    "br_anchor_on_scratch": "off",
+    "baseline_pose_protocol": "delivered central pose (env.get_central_robot_pose, fail-closed)",
+    "baseline_comparison_tiers": [
+      "Tier 1: Native system baselines (delivered pose & map sync only; no SPCR/lookahead injected)",
+      "Tier 2: Shared SPCR+lookahead ladder ablations isolating allocator & coupling net gain"
+    ]
+  },
+  "metrics_and_statistics": {
+    "primary_metrics": [
+      "reach95_rate",
+      "final_coverage",
+      "collision_stops",
+      "robots_disabled",
+      "time_lost_s",
+      "coverage_auc_pp",
+      "path_length_m"
+    ],
+    "statistical_test": "Diagonal 3-seed pairing aggregated to 1 observation per building -> 10,000-resample building-level paired Cluster Bootstrap 95% CI and two-sided paired Wilcoxon signed-rank test",
+    "table_validator": "generate_paper_tables.py with STRICT_TABLE_VALIDATION=True, lineage/online-RGBD/safety-field enforcement, and --allow-legacy=False by default"
+  },
+  "paired_architecture_ablation_same_corpus": [
+    "legacy_arch_on_trackB_120scenes (3 seeds, same commit, coupled_encoder=false, attn_res=false, head_decision_layer=false, detach_score_mid=true, BR_ANCHOR_W=off)",
+    "v13_coupled_arch_on_trackB_120scenes (3 seeds, same commit, all 3 cuts enabled, head_decision_layer.include_hazard=false, BR_ANCHOR_W=off)"
+  ]
+}
