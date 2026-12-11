@@ -6,6 +6,32 @@ Official frozen codebase (**`v2.0.0` / `v13-coupled-freeze-v7.14`**), from-scrat
 
 ---
 
+## Live Closed-Loop Demo Videos
+
+### 1. Online RGB-D Multi-Robot Exploration (MP3D & HSSD, Live Habitat-Sim + SegFormer-B0 + SPCR)
+
+<p align="center">
+  <img src="./assets/demo_online_rgbd.gif" width="100%" alt="C2-Explore Live Online RGB-D Multi-Robot Exploration Demo"/>
+</p>
+
+<p align="center">
+  <em>100% live online Habitat-Sim RGB-D rollouts with frozen <code>v13-Coupled</code> weights and identical initial poses across methods (onboard RGB cameras, SegFormer-B0 segmentation, SPCR traversability belief, and side-by-side trajectories).</em><br/>
+  <a href="https://github.com/jiajuns/C-2_EXPLORE/releases/download/v2.0.0/C2_Explore_RAL_Supplementary.mp4"><b>Download Full 1080p 30fps Video (C2_Explore_RAL_Supplementary.mp4, 5.0 MB)</b></a>
+</p>
+
+### 2. Zero-Shot Cross-Domain Transfer to Real-Robot 2D SLAM & Factory Maps
+
+<p align="center">
+  <img src="./assets/demo_realslam_zeroshot.gif" width="100%" alt="C2-Explore Zero-Shot Real-Robot SLAM Demo"/>
+</p>
+
+<p align="center">
+  <em>Single frozen scorer (trained solely on HM3D, <code>camera_kept=False</code>) transferred zero-shot to Intel Research Lab, Freiburg fr079, MIT CSAIL, and TartanAir Factory.</em><br/>
+  <a href="https://github.com/jiajuns/C-2_EXPLORE/releases/download/v2.0.0/C2_Explore_RealSLAM_CrossDomain_Demo.mp4"><b>Download Full 1080p 30fps Video (C2_Explore_RealSLAM_CrossDomain_Demo.mp4, 3.1 MB)</b></a>
+</p>
+
+---
+
 ## System Overview
 
 <p align="center">
