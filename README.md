@@ -41,7 +41,8 @@ Download all frozen weights from [GitHub Release `v2.0.0`](https://github.com/ji
 | `c2_explore_v13_s1_best.pt` | Primary frozen scorer (seed 1, best ep 6, val pair acc `45.80%`) | `01b2ad13621c73c0` |
 | `c2_explore_v13_s2_best.pt` | Primary frozen scorer (seed 2, best ep 9, val pair acc `46.31%`) | `9e4ebe7f406240e8` |
 | `c2_explore_v13_s3_best.pt` | Primary frozen scorer (seed 3, best ep 9, val pair acc `46.39%`) | `38d28f9cc2761d97` |
-| `segformer_b0_ft_indoor16.tar.gz` | Fine-tuned SegFormer-B0 (`HM3D-train45`) + ontology JSON | see `SHA256SUMS.txt` |
+| `segformer_b0_ade512_base.tar.gz` | Base ADE20K SegFormer-B0 contract checkpoint (`champion_visual_runtime_contract.json`) | `e06098812e2e5ac3` |
+| `segformer_b0_ft_indoor16.tar.gz` | Fine-tuned SegFormer-B0 (`HM3D-train45`) + ontology JSON | `d57f310b17c1654c` |
 | `w_learned_45train.json` | Frozen 3-fold OOF `12 × 4` visual prior & brake threshold | `f1ac2f8c328a89cf` |
 | `c2_explore_v13_table4_ablations_s1.tar.gz` | All 6 scratch-retrained Table 4 ablation checkpoints (`s1`) | see `SHA256SUMS.txt` |
 | `C2_Explore_RAL_Supplementary.mp4` | Closed-loop online RGB-D multi-robot exploration demo | see `SHA256SUMS.txt` |
@@ -93,22 +94,84 @@ Download all frozen weights from [GitHub Release `v2.0.0`](https://github.com/ji
 | `simulation_habitat/` | Multi-robot simulator (`st_entrygraph_lite/env.py`), four-class LiDAR-omitted obstacle physics (`blind_spots.py`), live Habitat-Sim RGB-D projection (`online_rgbd_vision.py`), online SPCR memory (`ttt_semantic_memory.py`), delayed comm & lookahead adapter (`simulation_habitat/rl_explore_adapter.py`), wireless resource simulator (`resource_sim/`), and 51-test causal acceptance suite. |
 | `trackB_pipeline/` | Pure from-scratch 120-building counterfactual data collection & training orchestration scripts. |
 | `configs/` | Frozen `v7.14` manifest (`C2_EXPLORE_MODEL_FREEZE_MANIFEST_v714.json`), `w_learned_45train.json`, training YAML, and all train/val/test scene panels. |
-| `scripts/` | Strict fail-closed table validator (`generate_paper_tables.py`), asset builders (`asset_builders/`), and `LLM-CoNavGPT` scorer (`llm_conavgpt/scorer.py`). |
+| `scripts/` | One-click environment setup (`setup_env.sh`), weight downloader (`download_weights.sh`), quickstart launcher (`run_quickstart.sh`), strict table validator (`generate_paper_tables.py`), asset builders (`asset_builders/`), and `LLM-CoNavGPT` scorer (`llm_conavgpt/scorer.py`). |
+| `demo_maps/` | 3 bundled lightweight public occupancy maps (`tartanair_factory`, `fr079`, `intel`, `256 KB` total) for instant out-of-the-box reproduction without downloading 3D scene datasets. |
 | `results/` | Machine-readable audited metric summaries for all 53,476 closed-loop episodes and fine-grained timing benchmarks. |
 | `assets/` | High-resolution architecture and benchmark figures. |
 
 ---
 
-## Installation & Verification
+## One-Click Environment Setup & Quickstart Reproduction
+
+### 1. Clone & Install Environment (`scripts/setup_env.sh`)
 
 ```bash
-# 1. Install simulation_habitat in editable mode
-cd simulation_habitat && pip install -e . && cd ..
+git clone https://github.com/jiajuns/C-2_EXPLORE.git
+cd C-2_EXPLORE
 
-# 2. Export PYTHONPATH
+# Option A: Lite mode (~2 min, Python .venv with PyTorch + PyG + Transformers + Numba)
+# Enough to load all frozen weights, run bundled public map demos, and pass all unit tests.
+bash scripts/setup_env.sh
+
+# Option B: Full mode (conda/mamba env 'c2_explore' + habitat-sim=0.3.3 headless EGL)
+# Required only for 100% live online RGB-D 3D rendering on HM3D / MP3D / HSSD .glb scenes.
+bash scripts/setup_env.sh --mode full
+```
+
+Optional flags: `--cuda cpu|cu121|cu124|cu128` (auto-detected by default), `--cn-mirror` (Tsinghua PyPI mirror).
+
+### 2. One-Click Quickstart Demo (`scripts/run_quickstart.sh`)
+
+Runs **out of the box** without downloading external 3D scene datasets. The script automatically downloads and SHA-256-verifies the frozen `v2.0.0` weights from GitHub Releases, then runs **C²-Explore (`v13-Coupled`)** side-by-side against **`Hungarian-Rule`** with identical initial poses (`1:1 initial_pose_sha256` match) on the 3 bundled public maps (`tartanair_factory`, `fr079`, `intel`):
+
+```bash
+# Default 3-robot quickstart on 3 bundled public maps (auto-downloads frozen weights)
+bash scripts/run_quickstart.sh
+
+# Test 5-robot coordination or 10-robot zero-shot extrapolation (trained only on R <= 8)
+bash scripts/run_quickstart.sh --robots 5
+bash scripts/run_quickstart.sh --robots 10
+
+# Force CPU or select frozen seed 2 / 3
+bash scripts/run_quickstart.sh --device cpu --seed-model 2
+```
+
+Sample verified output (`3 robots`, `seed 0`, `c2_explore_v13_s1_best.pt`):
+
+```text
+===================== Quickstart Closed-Loop Results =====================
+Scene                | Method           |  R95 |  Cov(%) |  Path(m) | Switch | PoseOK
+----------------------------------------------------------------------------------
+tartanair_factory    | C2-Explore       |  YES |   97.27 |   124.67 |     21 |    1:1
+                     | Hungarian-Rule   |  YES |   96.72 |   102.73 |     14 |    1:1
+fr079 (Real SLAM)    | C2-Explore       |   no |   45.75 |    52.71 |     31 |    1:1
+                     | Hungarian-Rule   |   no |   69.59 |   122.74 |     34 |    1:1
+intel (Real SLAM)    | C2-Explore       |   no |   83.90 |   137.74 |     48 |    1:1
+                     | Hungarian-Rule   |   no |   36.54 |   115.23 |     24 |    1:1
+==================================================================================
+```
+
+### 3. Live Online RGB-D 3D Habitat Evaluation (`--mode online_rgbd`)
+
+Once you have installed `--mode full` (`habitat-sim=0.3.3`) and prepared MP3D / HM3D-val / HSSD `.glb` meshes and obstacle footprints:
+
+```bash
+# Download all 3 frozen seeds + fine-tuned SegFormer-B0 (add --with-ablations for Table 4)
+bash scripts/download_weights.sh --all
+
+# Launch live online RGB-D evaluation with SPCR + Causal Lookahead
+bash scripts/run_quickstart.sh --mode online_rgbd \
+  --scene-list configs/test_mp3d_panel.txt \
+  --scene-glb-root /path/to/mp3d_raw \
+  --footprints-dir /path/to/bs_assets/mp3d/footprints \
+  --robots 3 --seed 0 --max-scenes 3
+```
+
+### 4. Verification Unit Tests
+
+```bash
+source .venv/bin/activate  # or: conda activate c2_explore
 export PYTHONPATH="$PWD/graph_scorer:$PWD/simulation_habitat/python"
-
-# 3. Run the frozen causal, planner, debias & camera acceptance tests
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q \
   simulation_habitat/python/tests/test_stage1_causal_acceptance.py \
   graph_scorer/tests/test_grid_planner_fast.py \
@@ -118,42 +181,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q \
 
 ---
 
-## Reproducing Frozen Evaluation & Training
-
-### Zero-Shot Evaluation (Online RGB-D with Frozen `v13-Coupled` Weights)
-
-```bash
-export PYTHONPATH="$PWD/graph_scorer:$PWD/simulation_habitat/python"
-export LITE_LIDAR_FIX=1 BLIND_SPOT_COVREF_BIGCOMP=1 PYTHONHASHSEED=0
-export GRAPH_SCORER_ASTAR_CACHE=1 GRAPH_SCORER_ASTAR_NUMBA=0
-export BLIND_SPOT_CAMERA_FEATURES=1 BLIND_SPOT_CAMERA_RANGE_M=4.0
-export V13_BRAKE_MODE=learned_clean_revocable V13_AUTO_REVOKE_AFTER=2
-export V13_BAYES_INTERVENTION=1 V13_CAUSAL_LOOKAHEAD=1
-export V13_LOOKAHEAD_KEEP_WEIGHT=0.0 V13_LOOKAHEAD_DAMPING_BETA=0.35
-export V13_NODE_POSE_CONF_FEAT=1 V13_NEURAL_GEODESIC_BELIEF=1
-export V13_CAMERA_FIELD=camera_mech_pair V13_DEBIAS_LOCKED_SHORTCUT=1
-export V12_CAMERA_MISSING_POLICY=zero
-
-python3 graph_scorer/scripts/evaluate_rollout_behavior.py \
-  --scorer model --device cuda:0 \
-  --model-path checkpoints/c2_explore_v13_s1_best.pt \
-  --scene-list configs/test_mp3d_panel.txt \
-  --robots 3 --seed 0 --max-steps 30 --stop-at-fused-coverage 0.95 \
-  --realism-profile guohua_v3_frontier_navmesh \
-  --simulate-comm-delivery --strict-map-delivery --live-resource-belief \
-  --lidar-blind-spots glass,drop,overhang,low \
-  --blind-spot-footprints-dir /path/to/bs_assets/mp3d/footprints \
-  --hazard-dynamics realistic --hazard-drop-mode disable \
-  --vision-blind-spot-correction learned_soft_v2 --strict-online-rgbd \
-  --scene-glb-root /path/to/mp3d_raw \
-  --online-segformer-checkpoint checkpoints/segformer_b0_ft_indoor16 \
-  --online-visual-ontology-json checkpoints/segformer_b0_ft_indoor16/icfm_indoor16_exact_label_v1.json \
-  --strict-const-hysteresis --switch-penalty-mode const \
-  --switch-penalty-const 0.15 --switch-penalty-alpha 1.0 \
-  --output results_mp3d_3r_s0.json
-```
-
-### Pure From-Scratch Training (`Track B`)
+## Pure From-Scratch Training (`Track B`)
 
 ```bash
 RUN_ROOT=/path/to/trackB_runs CODE_DIR="$PWD" \

@@ -1,0 +1,16 @@
+{
+ "contract_sha256": "3480b7fd2c492e4048d065f08cd608c6156a6b6b6ae69dbc0782b500f1e6d5ce",
+ "deployment_allowed": true,
+ "encoder_checkpoint_sha256": "d16ae078361f0e8cdc1138a17b5432f09c67cfc186a3d34a2ea401bdf73ba780",
+ "feature_bottleneck_sha256": "7a40c2019eb04fec58d97c45a745665ee639b5f82e4b1dd11d7a39826f4ee976",
+ "feature_channels": 16,
+ "mapping_sha256": "268075a8f3eaa69cec2f706704843fb7aac7aa024e042d1c87f09e485d1b2dc9",
+ "ontology_sha256": "bcc1530f9480a702f2f27bbe6512a6688e857638c0be705c9728388e7425b5e2",
+ "sample_count": 30,
+ "schema": "visual_runtime_contract.v1",
+ "segformer_mapping_sha256": "0c654663800ea2102977d3216e24fdd71c0bc3a6a15177e2bc2b7f50831658f5",
+ "semantic_channels": 16,
+ "semantic_source": "segformer",
+ "spatial_patch_resolution_m": 0.5,
+ "spatial_patch_size": 80
+}
