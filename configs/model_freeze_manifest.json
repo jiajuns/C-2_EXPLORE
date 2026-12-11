@@ -1,6 +1,5 @@
 {
   "release_version": "v2.0.0",
-  "freeze_tag": "v13-coupled-freeze-v7.14",
   "frozen_commits": {
     "training": "5dc0a2cc",
     "online_rgbd_eval": [
@@ -21,7 +20,7 @@
     "model_params": 3570000
   },
   "inference_runtime_contract": {
-    "v13_debias_locked_shortcut": true,
+    "debias_locked_shortcut": true,
     "switch_penalty_mode": "const",
     "switch_penalty_const": 0.15,
     "switch_penalty_alpha": 1.0,
@@ -29,52 +28,51 @@
     "blind_spot_covref_bigcomp": true
   },
   "main_checkpoints": {
-    "c2_explore_v13_s1_best.pt": {
-      "source_run": "v13_causal_scratch_s1",
+    "c2_explore_s1_best.pt": {
       "best_epoch": 6,
       "val_assignment_pair_acc": 0.4580,
       "sha256": "01b2ad13621c73c05b44b49047a483ae24ba79a3498a6e97b103699928fbe223"
     },
-    "c2_explore_v13_s2_best.pt": {
-      "source_run": "v13_causal_scratch_s2",
+    "c2_explore_s2_best.pt": {
       "best_epoch": 9,
       "val_assignment_pair_acc": 0.4631,
       "sha256": "9e4ebe7f406240e83ed0ac901cd19b66aab571a51a8d47141b5a05badffb3763"
     },
-    "c2_explore_v13_s3_best.pt": {
-      "source_run": "v13_causal_scratch_s3",
+    "c2_explore_s3_best.pt": {
       "best_epoch": 9,
       "val_assignment_pair_acc": 0.4639,
       "sha256": "38d28f9cc2761d97caf73ff6b6e35529da3c9de1378d68086bd653700ef4717c"
     }
   },
   "table4_retrained_ablations_s1": {
-    "v13_abl_no_visual_hazard_s1": {
+    "c2_explore_abl_no_visual_hazard_s1_best.pt": {
       "sha256": "2e909ca485482687c98d09693029e37b6ab236264c00656613d76c4ee2b79174"
     },
-    "v13_abl_no_consequence_sup_s1": {
+    "c2_explore_abl_no_consequence_sup_s1_best.pt": {
       "sha256": "ab9baff4189bd2f0b439179392f95ef12ba02c97a131c08e51c6593957e42915"
     },
-    "v13_abl_sup_on_detach_off_s1": {
+    "c2_explore_abl_sup_on_detach_off_s1_best.pt": {
       "sha256": "f2f579ef7a2fbcdf37aec9573da673ac3773fa23b87f522d78726d45b1145f8d"
     },
-    "v13_abl_no_pair_grid_s1": {
+    "c2_explore_abl_no_pair_grid_s1_best.pt": {
       "sha256": "540554610ce5ddc2894e0997da3e29a76860fb35dab5915eb42a0b305f7bbd1c"
     },
-    "v13_abl_no_head_decision_layer_s1": {
+    "c2_explore_abl_no_head_decision_layer_s1_best.pt": {
       "sha256": "a83fa0c45b44b38d96faa83c67dacc991273e34ca4ab75312511248e2669f0a5"
     },
-    "v13_abl_no_probe_deepsup_s1": {
+    "c2_explore_abl_no_probe_deepsup_s1_best.pt": {
       "sha256": "81993cad7e2c7083ae36b8b21a7c9d395c9936d57f6b095b796632e6d4be6ee0"
     }
   },
   "visual_components": {
     "spcr_prior_json": "configs/w_learned_45train.json",
     "spcr_prior_sha256": "f1ac2f8c328a89cf867569be1e35df3d4365f709ed05110a6a0c20a2fc139807",
-    "segformer_archive": "segformer_b0_ft_indoor16.tar.gz",
-    "segformer_archive_sha256": "d57f310b17c1654c75d4e1b9b681ffc8f3202822864ce237a691e10abf6d49d6",
-    "table4_ablations_archive": "c2_explore_v13_table4_ablations_s1.tar.gz",
-    "table4_ablations_archive_sha256": "d9534247408ab5f62fc15f05953459b8f5a3b42be037f1c413504452ddc96639"
+    "segformer_base_archive": "segformer_b0_ade512_base.tar.gz",
+    "segformer_base_archive_sha256": "b7d45fac8047778560c67ec68264780b82d870f387d37b6040db231c1daf3725",
+    "segformer_ft_archive": "segformer_b0_ft_indoor16.tar.gz",
+    "segformer_ft_archive_sha256": "d57f310b17c1654c75d4e1b9b681ffc8f3202822864ce237a691e10abf6d49d6",
+    "table4_ablations_archive": "c2_explore_table4_ablations_s1.tar.gz",
+    "table4_ablations_archive_sha256": "9e693d128d2ad9264ade6311aacbc45b53c4e2c01abdeae5ab87d68cd3e8dd3e"
   },
   "audited_evaluation_totals": {
     "formal_tables_1_to_7_episodes": 51310,

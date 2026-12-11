@@ -1,4 +1,4 @@
-# Audited Closed-Loop Evaluation Results (`v7.14` Frozen)
+# Audited Closed-Loop Evaluation Results (`v2.0.0` Frozen)
 
 This directory contains machine-readable summary JSONs covering **53,476** pose-matched closed-loop episodes verified under strict zero-leakage and zero-mismatch checks:
 

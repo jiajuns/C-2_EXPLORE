@@ -56,12 +56,12 @@ verify_file() {
 
 fetch_file "SHA256SUMS.txt"
 
-FILES=("c2_explore_v13_s1_best.pt" "segformer_b0_ade512_base.tar.gz" "segformer_b0_ft_indoor16.tar.gz" "w_learned_45train.json")
+FILES=("c2_explore_s1_best.pt" "segformer_b0_ade512_base.tar.gz" "segformer_b0_ft_indoor16.tar.gz" "w_learned_45train.json")
 if [[ "$SCOPE" == "all" || "$SCOPE" == "ablations" ]]; then
-  FILES+=("c2_explore_v13_s2_best.pt" "c2_explore_v13_s3_best.pt")
+  FILES+=("c2_explore_s2_best.pt" "c2_explore_s3_best.pt")
 fi
 if [[ "$SCOPE" == "ablations" ]]; then
-  FILES+=("c2_explore_v13_table4_ablations_s1.tar.gz")
+  FILES+=("c2_explore_table4_ablations_s1.tar.gz")
 fi
 
 for f in "${FILES[@]}"; do
@@ -79,9 +79,9 @@ if [[ -f "${OUT_DIR}/segformer_b0_ft_indoor16.tar.gz" && ! -d "${OUT_DIR}/segfor
   tar -xzf "${OUT_DIR}/segformer_b0_ft_indoor16.tar.gz" -C "$OUT_DIR"
 fi
 
-if [[ -f "${OUT_DIR}/c2_explore_v13_table4_ablations_s1.tar.gz" && ! -d "${OUT_DIR}/table4_ablations_s1" ]]; then
-  echo "[download] Extracting c2_explore_v13_table4_ablations_s1.tar.gz ..."
-  tar -xzf "${OUT_DIR}/c2_explore_v13_table4_ablations_s1.tar.gz" -C "$OUT_DIR"
+if [[ -f "${OUT_DIR}/c2_explore_table4_ablations_s1.tar.gz" && ! -d "${OUT_DIR}/table4_ablations_s1" ]]; then
+  echo "[download] Extracting c2_explore_table4_ablations_s1.tar.gz ..."
+  tar -xzf "${OUT_DIR}/c2_explore_table4_ablations_s1.tar.gz" -C "$OUT_DIR"
 fi
 
 echo "[DONE] Frozen weights verified in ${OUT_DIR}"

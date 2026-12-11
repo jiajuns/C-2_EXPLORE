@@ -1,8 +1,8 @@
 # C²-Explore: Counterfactual Consequence-Conditioned Multi-Robot Collaborative Exploration
 
-Official frozen codebase (**`v2.0.0` / `v13-coupled-freeze-v7.14`**), from-scratch counterfactual training pipeline (`Track B`, 120 zero-overlap buildings), online RGB-D traversability memory (`SPCR`), and audited evaluation suite for **C²-Explore**.
+Official frozen codebase (**`v2.0.0`**), from-scratch counterfactual training pipeline (`Track B`, 120 zero-overlap buildings), online RGB-D traversability memory (`SPCR`), and audited evaluation suite for **C²-Explore**.
 
-> ### [Release v2.0.0 Weights & Videos](https://github.com/jiajuns/C-2_EXPLORE/releases/tag/v2.0.0) | [Freeze Manifest](./configs/C2_EXPLORE_MODEL_FREEZE_MANIFEST_v714.json) | [Audited Results](./results/README.md)
+> ### [Release v2.0.0 Weights & Videos](https://github.com/jiajuns/C-2_EXPLORE/releases/tag/v2.0.0) | [Freeze Manifest](./configs/model_freeze_manifest.json) | [Audited Results](./results/README.md)
 
 ---
 
@@ -15,7 +15,7 @@ Official frozen codebase (**`v2.0.0` / `v13-coupled-freeze-v7.14`**), from-scrat
 </p>
 
 <p align="center">
-  <em>100% live online Habitat-Sim RGB-D rollouts with frozen <code>v13-Coupled</code> weights and identical initial poses across methods (onboard RGB cameras, SegFormer-B0 segmentation, SPCR traversability belief, and side-by-side trajectories).</em><br/>
+  <em>100% live online Habitat-Sim RGB-D rollouts with frozen C²-Explore weights and identical initial poses across methods (onboard RGB cameras, SegFormer-B0 segmentation, SPCR traversability belief, and side-by-side trajectories).</em><br/>
   <a href="https://github.com/jiajuns/C-2_EXPLORE/releases/download/v2.0.0/C2_Explore_RAL_Supplementary.mp4"><b>Download Full 1080p 30fps Video (C2_Explore_RAL_Supplementary.mp4, 5.0 MB)</b></a>
 </p>
 
@@ -40,7 +40,7 @@ Official frozen codebase (**`v2.0.0` / `v13-coupled-freeze-v7.14`**), from-scrat
 
 In indoor multi-robot exploration, LiDAR-based occupancy maps—whether produced by 2D planar scanners or 3D LiDARs (such as Livox Mid-360) projected into navigable maps—systematically omit four classes of geometric and optical obstacles: **transparent glass** (near-infrared laser transmission), **floor drop-offs / descending stairs** (grazing-angle occlusion and missing returns), **overhanging structures** (cantilevered tabletops/cabinets above the scan band), and **low ground obstacles** (thresholds/bases beneath the lower FoV cutoff). Conversely, directly converting noisy RGB-D semantic segmentation into binary hard obstacle masks blocks doorways and narrow corridors. Multi-robot teams also operate under delayed and lossy inter-robot communication.
 
-**C²-Explore (`v13-Coupled`, `3.57 M` parameters)** addresses these challenges through three coupled components:
+**C²-Explore (`3.57 M` parameters)** addresses these challenges through three coupled components:
 
 1. **Counterfactual Consequence-Conditioned Assignment Scorer (`graph_scorer/model/`)**:
    - Trained offline from a **2-Pass Best-Response counterfactual simulator teacher** (3,909 snapshots = 3,120 train / 789 fixed scene-grouped validation across 120 `HM3D-train` buildings, team sizes $R \le 8$, single-stage 15-epoch training).
@@ -64,13 +64,13 @@ Download all frozen weights from [GitHub Release `v2.0.0`](https://github.com/ji
 
 | Asset | Purpose | SHA-256 (first 16 hex) |
 | :--- | :--- | :--- |
-| `c2_explore_v13_s1_best.pt` | Primary frozen scorer (seed 1, best ep 6, val pair acc `45.80%`) | `01b2ad13621c73c0` |
-| `c2_explore_v13_s2_best.pt` | Primary frozen scorer (seed 2, best ep 9, val pair acc `46.31%`) | `9e4ebe7f406240e8` |
-| `c2_explore_v13_s3_best.pt` | Primary frozen scorer (seed 3, best ep 9, val pair acc `46.39%`) | `38d28f9cc2761d97` |
-| `segformer_b0_ade512_base.tar.gz` | Base ADE20K SegFormer-B0 contract checkpoint (`champion_visual_runtime_contract.json`) | `e06098812e2e5ac3` |
+| `c2_explore_s1_best.pt` | Primary frozen scorer (seed 1, best ep 6, val pair acc `45.80%`) | `01b2ad13621c73c0` |
+| `c2_explore_s2_best.pt` | Primary frozen scorer (seed 2, best ep 9, val pair acc `46.31%`) | `9e4ebe7f406240e8` |
+| `c2_explore_s3_best.pt` | Primary frozen scorer (seed 3, best ep 9, val pair acc `46.39%`) | `38d28f9cc2761d97` |
+| `segformer_b0_ade512_base.tar.gz` | Base ADE20K SegFormer-B0 contract checkpoint (`champion_visual_runtime_contract.json`) | `b7d45fac80477785` |
 | `segformer_b0_ft_indoor16.tar.gz` | Fine-tuned SegFormer-B0 (`HM3D-train45`) + ontology JSON | `d57f310b17c1654c` |
 | `w_learned_45train.json` | Frozen 3-fold OOF `12 × 4` visual prior & brake threshold | `f1ac2f8c328a89cf` |
-| `c2_explore_v13_table4_ablations_s1.tar.gz` | All 6 scratch-retrained Table 4 ablation checkpoints (`s1`) | see `SHA256SUMS.txt` |
+| `c2_explore_table4_ablations_s1.tar.gz` | All 6 scratch-retrained Table 4 ablation checkpoints (seed 1) | `9e693d128d2ad926` |
 | `C2_Explore_RAL_Supplementary.mp4` | Closed-loop online RGB-D multi-robot exploration demo | see `SHA256SUMS.txt` |
 | `C2_Explore_RealSLAM_CrossDomain_Demo.mp4` | Cross-domain real-robot SLAM & factory static-map demo | see `SHA256SUMS.txt` |
 
@@ -119,7 +119,7 @@ Download all frozen weights from [GitHub Release `v2.0.0`](https://github.com/ji
 | `graph_scorer/` | Core collaborative scorer (`model/`), graph feature builders (`graph/`), counterfactual teacher & trainer (`teacher/`, `training/`), baselines (`inference/`), frozen scripts (`scripts/collect_one_step_teacher_dataset.py`, `train_with_teacher.py`, `evaluate_rollout_behavior.py`, `evaluate_prediction_heads.py`), and unit tests (`tests/`). |
 | `simulation_habitat/` | Multi-robot simulator (`st_entrygraph_lite/env.py`), four-class LiDAR-omitted obstacle physics (`blind_spots.py`), live Habitat-Sim RGB-D projection (`online_rgbd_vision.py`), online SPCR memory (`ttt_semantic_memory.py`), delayed comm & lookahead adapter (`simulation_habitat/rl_explore_adapter.py`), wireless resource simulator (`resource_sim/`), and 51-test causal acceptance suite. |
 | `trackB_pipeline/` | Pure from-scratch 120-building counterfactual data collection & training orchestration scripts. |
-| `configs/` | Frozen `v7.14` manifest (`C2_EXPLORE_MODEL_FREEZE_MANIFEST_v714.json`), `w_learned_45train.json`, training YAML, and all train/val/test scene panels. |
+| `configs/` | Frozen release manifest (`model_freeze_manifest.json`), `w_learned_45train.json`, training YAML, and all train/val/test scene panels. |
 | `scripts/` | One-click environment setup (`setup_env.sh`), weight downloader (`download_weights.sh`), quickstart launcher (`run_quickstart.sh`), strict table validator (`generate_paper_tables.py`), asset builders (`asset_builders/`), and `LLM-CoNavGPT` scorer (`llm_conavgpt/scorer.py`). |
 | `demo_maps/` | 3 bundled lightweight public occupancy maps (`tartanair_factory`, `fr079`, `intel`, `256 KB` total) for instant out-of-the-box reproduction without downloading 3D scene datasets. |
 | `results/` | Machine-readable audited metric summaries for all 53,476 closed-loop episodes and fine-grained timing benchmarks. |
@@ -148,7 +148,7 @@ Optional flags: `--cuda cpu|cu121|cu124|cu128` (auto-detected by default), `--cn
 
 ### 2. One-Click Quickstart Demo (`scripts/run_quickstart.sh`)
 
-Runs **out of the box** without downloading external 3D scene datasets. The script automatically downloads and SHA-256-verifies the frozen `v2.0.0` weights from GitHub Releases, then runs **C²-Explore (`v13-Coupled`)** side-by-side against **`Hungarian-Rule`** with identical initial poses (`1:1 initial_pose_sha256` match) on the 3 bundled public maps (`tartanair_factory`, `fr079`, `intel`):
+Runs **out of the box** without downloading external 3D scene datasets. The script automatically downloads and SHA-256-verifies the frozen `v2.0.0` weights from GitHub Releases, then runs **C²-Explore** side-by-side against **`Hungarian-Rule`** with identical initial poses (`1:1 initial_pose_sha256` match) on the 3 bundled public maps (`tartanair_factory`, `fr079`, `intel`):
 
 ```bash
 # Default 3-robot quickstart on 3 bundled public maps (auto-downloads frozen weights)
@@ -162,7 +162,7 @@ bash scripts/run_quickstart.sh --robots 10
 bash scripts/run_quickstart.sh --device cpu --seed-model 2
 ```
 
-Sample verified output (`3 robots`, `seed 0`, `c2_explore_v13_s1_best.pt`):
+Sample verified output (`3 robots`, `seed 0`, `c2_explore_s1_best.pt`):
 
 ```text
 ===================== Quickstart Closed-Loop Results =====================

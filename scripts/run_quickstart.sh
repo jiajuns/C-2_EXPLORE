@@ -71,7 +71,7 @@ if [[ "$DEVICE" == "auto" ]]; then
 fi
 
 # 3. Ensure frozen weights are present & SHA-256 verified
-CKPT="${REPO_ROOT}/checkpoints/c2_explore_v13_s${MODEL_SEED}_best.pt"
+CKPT="${REPO_ROOT}/checkpoints/c2_explore_s${MODEL_SEED}_best.pt"
 SEG_BASE="${REPO_ROOT}/checkpoints/segformer_b0_ade512_base"
 SEG_FT="${REPO_ROOT}/checkpoints/segformer_b0_ft_indoor16"
 ONT_JSON="${SEG_FT}/icfm_indoor16_exact_label_v1.json"
@@ -84,7 +84,7 @@ if [[ ! -f "$CKPT" || ! -d "$SEG_BASE" || ! -d "$SEG_FT" ]]; then
   fi
 fi
 
-# 4. Frozen v7.14 inference environment contract
+# 4. Frozen inference environment contract
 export PYTHONPATH="${REPO_ROOT}/graph_scorer:${REPO_ROOT}/simulation_habitat/python"
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
@@ -121,7 +121,7 @@ EOF
   RULE_DIR="${OUT_DIR}/hungarian_rule_${ROBOTS}r_s${ENV_SEED}"
   mkdir -p "$OURS_DIR" "$RULE_DIR"
 
-  echo "[1/2] Running C2-Explore (frozen v13-Coupled s${MODEL_SEED}, camera_kept=False, ${ROBOTS}R)..."
+  echo "[1/2] Running C2-Explore (frozen seed ${MODEL_SEED}, camera_kept=False, ${ROBOTS}R)..."
   "$PY" "${REPO_ROOT}/graph_scorer/scripts/evaluate_rollout_behavior.py" \
     --scorer model \
     --model-path "$CKPT" \
