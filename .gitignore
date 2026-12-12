@@ -17,3 +17,4 @@ demo_outputs/
 data/
 *.log
 .DS_Store
+datasets/

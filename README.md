@@ -2,7 +2,7 @@
 
 Official frozen codebase (**`v2.0.0`**), from-scratch counterfactual training pipeline (`Track B`, 120 zero-overlap buildings), online RGB-D traversability memory (`SPCR`), and audited evaluation suite for **C²-Explore**.
 
-> ### [Release v2.0.0 Weights & Videos](https://github.com/jiajuns/C-2_EXPLORE/releases/tag/v2.0.0) | [Freeze Manifest](./configs/model_freeze_manifest.json) | [Audited Results](./results/README.md)
+> ### [Release v2.0.0 Weights & Videos](https://github.com/jiajuns/C-2_EXPLORE/releases/tag/v2.0.0) | [Hugging Face Processed Dataset (`sunjiajun1/C2-Explore-Data`)](https://huggingface.co/datasets/sunjiajun1/C2-Explore-Data) | [Freeze Manifest](./configs/model_freeze_manifest.json) | [Audited Results](./results/README.md)
 
 ---
 
@@ -120,7 +120,7 @@ Download all frozen weights from [GitHub Release `v2.0.0`](https://github.com/ji
 | `simulation_habitat/` | Multi-robot simulator (`st_entrygraph_lite/env.py`), four-class LiDAR-omitted obstacle physics (`blind_spots.py`), live Habitat-Sim RGB-D projection (`online_rgbd_vision.py`), online SPCR memory (`ttt_semantic_memory.py`), delayed comm & lookahead adapter (`simulation_habitat/rl_explore_adapter.py`), wireless resource simulator (`resource_sim/`), and 51-test causal acceptance suite. |
 | `trackB_pipeline/` | Pure from-scratch 120-building counterfactual data collection & training orchestration scripts. |
 | `configs/` | Frozen release manifest (`model_freeze_manifest.json`), `w_learned_45train.json`, training YAML, and all train/val/test scene panels. |
-| `scripts/` | One-click environment setup (`setup_env.sh`), weight downloader (`download_weights.sh`), quickstart launcher (`run_quickstart.sh`), strict table validator (`generate_paper_tables.py`), asset builders (`asset_builders/`), and `LLM-CoNavGPT` scorer (`llm_conavgpt/scorer.py`). |
+| `scripts/` | One-click environment setup (`setup_env.sh`), weight downloader (`download_weights.sh`), Hugging Face dataset downloader (`download_dataset.sh`), quickstart launcher (`run_quickstart.sh`), strict table validator (`generate_paper_tables.py`), asset builders (`asset_builders/`), and `LLM-CoNavGPT` scorer (`llm_conavgpt/scorer.py`). |
 | `demo_maps/` | 3 bundled lightweight public occupancy maps (`tartanair_factory`, `fr079`, `intel`, `256 KB` total) for instant out-of-the-box reproduction without downloading 3D scene datasets. |
 | `results/` | Machine-readable audited metric summaries for all 53,476 closed-loop episodes and fine-grained timing benchmarks. |
 | `assets/` | High-resolution architecture and benchmark figures. |
@@ -177,9 +177,22 @@ intel (Real SLAM)    | C2-Explore       |   no |   83.90 |   137.74 |     48 |  
 ==================================================================================
 ```
 
-### 3. Live Online RGB-D 3D Habitat Evaluation (`--mode online_rgbd`)
+### 3. Full Processed Training Corpus & 358-Building Test Suite (Hugging Face)
 
-Once you have installed `--mode full` (`habitat-sim=0.3.3`) and prepared MP3D / HM3D-val / HSSD `.glb` meshes and obstacle footprints:
+All processed benchmark data—including the **3,909 counterfactual training/validation snapshots (`814 MB`)**, **358 zero-overlap test 2D maps** (`HM3D-val` 100 / `MP3D` 90 / `HSSD` 168), **818 HM3D train/dev 2D maps**, **355 four-class obstacle footprint masks**, **13 cross-domain public SLAM/Nav2/PAL maps**, **frozen `NeuralCoMapping` & `ST-GRL` baseline checkpoints**, and **relative-path split manifests**—are hosted on Hugging Face at [`sunjiajun1/C2-Explore-Data`](https://huggingface.co/datasets/sunjiajun1/C2-Explore-Data):
+
+```bash
+# Download evaluation suite (~35 MB): 358 test maps + 4-class footprints + 13 cross-domain maps + baseline weights
+bash scripts/download_dataset.sh --eval
+
+# Download everything including the 3,909 counterfactual training snapshots (~850 MB total)
+bash scripts/download_dataset.sh --all
+# Add --hf-mirror if direct huggingface.co access is slow
+```
+
+### 4. Live Online RGB-D 3D Habitat Evaluation (`--mode online_rgbd`)
+
+Once you have installed `--mode full` (`habitat-sim=0.3.3`), downloaded the footprints (`bash scripts/download_dataset.sh --eval`), and obtained the upstream `.glb` meshes from their official portals (see [`sunjiajun1/C2-Explore-Data`](https://huggingface.co/datasets/sunjiajun1/C2-Explore-Data) for links):
 
 ```bash
 # Download all 3 frozen seeds + fine-tuned SegFormer-B0 (add --with-ablations for Table 4)
@@ -187,13 +200,13 @@ bash scripts/download_weights.sh --all
 
 # Launch live online RGB-D evaluation with SPCR + Causal Lookahead
 bash scripts/run_quickstart.sh --mode online_rgbd \
-  --scene-list configs/test_mp3d_panel.txt \
+  --scene-list datasets/splits/test_online_rgbd_205_mp3d_69.txt \
   --scene-glb-root /path/to/mp3d_raw \
-  --footprints-dir /path/to/bs_assets/mp3d/footprints \
+  --footprints-dir datasets/obstacle_footprints_4class/mp3d/footprints \
   --robots 3 --seed 0 --max-scenes 3
 ```
 
-### 4. Verification Unit Tests
+### 5. Verification Unit Tests
 
 ```bash
 source .venv/bin/activate  # or: conda activate c2_explore
